@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center">
+
+<h2>👤 {{ user }}</h2>
+
+<form method="POST">
+<input name="stock" placeholder="btc / eth">
+<input name="quantity" type="number">
+<button>Add</button>
+</form>
+
+<h3>Total: ${{ total }}</h3>
+
+<ul>
+{% for item in portfolio %}
+<li>{{ item[0] }} - {{ item[1] }} - ${{ item[2] }}</li>
+{% endfor %}
+</ul>
+
+<img src="/static/chart.png" width="400">
+
+<br><br>
+<a href="/save">Save CSV</a>
+
+</body>
+</html>

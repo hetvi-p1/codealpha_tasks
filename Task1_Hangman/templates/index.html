@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hangman</title>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+<h2>👤 Player: {{ user }}</h2>
+<h1>{{ display }}</h1>
+
+<p>Wrong: {{ wrong }}/6</p>
+<p>Score: {{ score }}</p>
+
+{% if win %}
+    <h2>🎉 You Win!</h2>
+    <audio autoplay>
+        <source src="{{ url_for('static', filename='win.mp3') }}">
+    </audio>
+    <a href="/reset">Play Again</a>
+
+{% elif lose %}
+    <h2>💀 Game Over! Word: {{ word }}</h2>
+    <audio autoplay>
+        <source src="{{ url_for('static', filename='lose.mp3') }}">
+    </audio>
+    <a href="/reset">Try Again</a>
+
+{% else %}
+    <form method="POST">
+        {% for letter in "abcdefghijklmnopqrstuvwxyz" %}
+            <button name="letter" value="{{ letter }}">{{ letter }}</button>
+        {% endfor %}
+    </form>
+{% endif %}
+
+<br><br>
+<a href="/leaderboard">🏆 Leaderboard</a>
+
+</body>
+</html>
